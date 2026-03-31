@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+<div class="col-md-5">
+<div class="card shadow-sm"><div class="card-body">
+<h4>Send Message</h4>
+<form method="post">
+    <div class="mb-3"><label>To</label><select name="receiver_id" class="form-select">{% for e in employers %}<option value="{{ e.id }}">{{ e.company_name or e.full_name }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label>Subject</label><input name="subject" class="form-control" required></div>
+    <div class="mb-3"><label>Message</label><textarea name="body" class="form-control" rows="4" required></textarea></div>
+    <button class="btn btn-primary">Send</button>
+</form>
+</div></div>
+</div>
+<div class="col-md-7">
+<div class="card shadow-sm"><div class="card-body">
+<h4>Inbox</h4>
+{% for msg in inbox %}
+<div class="border rounded p-3 mb-2"><strong>{{ msg.subject }}</strong><br><small>From: {{ msg.sender.company_name or msg.sender.full_name }}</small><p class="mb-0 mt-2">{{ msg.body }}</p></div>
+{% else %}<p>No messages.</p>{% endfor %}
+</div></div>
+</div></div>
+{% endblock %}

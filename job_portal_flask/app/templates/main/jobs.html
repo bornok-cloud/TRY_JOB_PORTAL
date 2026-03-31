@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Browse Jobs{% endblock %}
+{% block content %}
+<h2 class="mb-4">Advanced Job Search</h2>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3"><input class="form-control" name="keyword" placeholder="Keyword"></div>
+    <div class="col-md-2"><input class="form-control" name="location" placeholder="Location"></div>
+    <div class="col-md-2"><input class="form-control" name="experience" placeholder="Experience"></div>
+    <div class="col-md-2"><input class="form-control" type="number" name="salary" placeholder="Minimum Salary"></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+
+<div class="row g-4">
+{% for job in jobs %}
+<div class="col-md-6">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h4>{{ job.title }}</h4>
+                    <p class="text-muted mb-1">{{ job.employer.company_name or job.employer.full_name }}</p>
+                    <p class="small">{{ job.location }} | {{ job.experience_required }} | ₱{{ '%.0f'|format(job.salary_min) }} - ₱{{ '%.0f'|format(job.salary_max) }}</p>
+                </div>
+                <span class="badge bg-success align-self-start">{{ job.category }}</span>
+            </div>
+            <p>{{ job.description }}</p>
+            <p><strong>Requirements:</strong> {{ job.requirements }}</p>
+            {% if current_user.is_authenticated and current_user.role == 'jobseeker' %}
+            <a class="btn btn-primary btn-sm" href="{{ url_for('jobseeker.apply', job_id=job.id) }}">Apply</a>
+            <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('jobseeker.save_job', job_id=job.id) }}">Save</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% else %}
+<p>No jobs matched your search.</p>
+{% endfor %}
+</div>
+{% endblock %}

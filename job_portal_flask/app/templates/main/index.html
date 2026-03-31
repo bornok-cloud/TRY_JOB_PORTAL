@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Home - CareerBridge{% endblock %}
+{% block content %}
+<div class="hero mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold">Online Job Portal Management System</h1>
+            <p class="lead">A Flask + MySQL job portal where jobseekers can build resumes, apply to jobs, and employers can post vacancies, review applicants, and schedule interviews.</p>
+            <a href="{{ url_for('main.browse_jobs') }}" class="btn btn-light btn-lg">Find Jobs</a>
+        </div>
+    </div>
+</div>
+
+<h3 class="section-title">Latest Jobs</h3>
+<div class="row g-4">
+{% for job in jobs %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm card-hover">
+            <div class="card-body">
+                <h5>{{ job.title }}</h5>
+                <p class="text-muted mb-1">{{ job.employer.company_name or job.employer.full_name }}</p>
+                <p class="small">{{ job.location }} | ₱{{ '%.0f'|format(job.salary_min) }} - ₱{{ '%.0f'|format(job.salary_max) }}</p>
+                <p>{{ job.description[:120] }}...</p>
+                <a href="{{ url_for('main.browse_jobs') }}" class="btn btn-primary btn-sm">View More</a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p>No jobs available yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

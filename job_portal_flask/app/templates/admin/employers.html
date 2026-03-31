@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Employers</h2>
+<table class="table table-bordered bg-white">
+<tr><th>Company</th><th>Contact</th><th>Email</th></tr>
+{% for user in users %}<tr><td>{{ user.company_name or '-' }}</td><td>{{ user.full_name }}</td><td>{{ user.email }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,4 @@
+body { background: #f5f7fb; }
+.hero { background: linear-gradient(135deg, #0d6efd, #5a8dee); color: white; padding: 80px 30px; border-radius: 18px; }
+.card-hover:hover { transform: translateY(-4px); transition: .2s ease; }
+.section-title { font-weight: 700; margin-bottom: 20px; }

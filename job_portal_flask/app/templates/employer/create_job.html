@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Post a New Job</h2>
+<form method="post" class="card shadow-sm p-4 bg-white">
+<div class="row">
+    <div class="col-md-6 mb-3"><label>Job Title</label><input class="form-control" name="title" required></div>
+    <div class="col-md-6 mb-3"><label>Category</label><input class="form-control" name="category" required></div>
+    <div class="col-md-6 mb-3"><label>Location</label><input class="form-control" name="location"></div>
+    <div class="col-md-6 mb-3"><label>Experience Required</label><input class="form-control" name="experience_required"></div>
+    <div class="col-md-6 mb-3"><label>Salary Min</label><input type="number" class="form-control" name="salary_min"></div>
+    <div class="col-md-6 mb-3"><label>Salary Max</label><input type="number" class="form-control" name="salary_max"></div>
+    <div class="col-12 mb-3"><label>Description</label><textarea class="form-control" name="description" rows="4" required></textarea></div>
+    <div class="col-12 mb-3"><label>Requirements</label><textarea class="form-control" name="requirements" rows="3"></textarea></div>
+    <div class="col-12 form-check ms-2 mb-3"><input class="form-check-input" type="checkbox" name="is_active" checked><label class="form-check-label">Active</label></div>
+</div>
+<button class="btn btn-primary">Publish Job</button>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="card shadow-sm"><div class="card-body p-4">
+<h3 class="mb-3">Create Account</h3>
+<form method="post">
+<div class="row">
+    <div class="col-md-6 mb-3"><label>First Name</label><input name="first_name" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label>Last Name</label><input name="last_name" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label>Phone</label><input name="phone" class="form-control"></div>
+    <div class="col-md-6 mb-3"><label>Password</label><input type="password" name="password" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label>Role</label>
+        <select name="role" class="form-select">
+            <option value="jobseeker">Jobseeker</option>
+            <option value="employer">Employer</option>
+        </select>
+    </div>
+    <div class="col-12 mb-3"><label>Company Name (Employer only)</label><input name="company_name" class="form-control"></div>
+</div>
+<button class="btn btn-primary w-100">Sign Up</button>
+</form>
+</div></div></div></div>
+{% endblock %}

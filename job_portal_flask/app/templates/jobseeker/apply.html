@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4 bg-white">
+    <h2>Apply for {{ job.title }}</h2>
+    <p>{{ job.description }}</p>
+    <p><strong>Requirements:</strong> {{ job.requirements }}</p>
+    <form method="post">
+        <div class="mb-3"><label>Cover Letter</label><textarea class="form-control" name="cover_letter" rows="5" required></textarea></div>
+        <button class="btn btn-primary">Submit Application</button>
+    </form>
+</div>
+{% endblock %}

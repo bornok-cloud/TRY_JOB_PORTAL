@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Resume Builder & Upload</h2>
+<form method="post" enctype="multipart/form-data" class="card shadow-sm p-4 bg-white">
+    <div class="mb-3"><label>Professional Summary</label><textarea class="form-control" name="summary" rows="3">{{ resume.summary or '' }}</textarea></div>
+    <div class="mb-3"><label>Education</label><textarea class="form-control" name="education" rows="3">{{ resume.education or '' }}</textarea></div>
+    <div class="mb-3"><label>Experience</label><textarea class="form-control" name="experience" rows="3">{{ resume.experience or '' }}</textarea></div>
+    <div class="mb-3"><label>Skills</label><textarea class="form-control" name="skills" rows="3">{{ resume.skills or '' }}</textarea></div>
+    <div class="mb-3"><label>Upload Resume PDF</label><input type="file" class="form-control" name="resume_pdf" accept="application/pdf"></div>
+    {% if resume.pdf_filename %}<p class="text-success">Uploaded File: {{ resume.pdf_filename }}</p>{% endif %}
+    <button class="btn btn-primary">Save Resume</button>
+</form>
+{% endblock %}

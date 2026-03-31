@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Jobseekers</h5><h2>{{ jobseekers }}</h2></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Employers</h5><h2>{{ employers }}</h2></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Jobs</h5><h2>{{ jobs }}</h2></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Applications</h5><h2>{{ applications }}</h2></div></div></div>
+</div>
+<div class="d-flex gap-2 mb-3">
+    <a href="{{ url_for('admin.manage_jobseekers') }}" class="btn btn-outline-primary">Manage Jobseekers</a>
+    <a href="{{ url_for('admin.manage_employers') }}" class="btn btn-outline-primary">Manage Employers</a>
+    <a href="{{ url_for('admin.manage_jobs') }}" class="btn btn-outline-primary">Manage Jobs</a>
+</div>
+<div class="card shadow-sm"><div class="card-body">
+<h4>Recent Jobs</h4>
+<ul class="list-group">
+{% for job in recent_jobs %}
+<li class="list-group-item">{{ job.title }} - {{ job.employer.company_name or job.employer.full_name }}</li>
+{% endfor %}
+</ul>
+</div></div>
+{% endblock %}

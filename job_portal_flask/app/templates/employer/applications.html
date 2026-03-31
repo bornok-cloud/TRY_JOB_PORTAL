@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Applicants for {{ job.title }}</h2>
+{% for app in applications %}
+<div class="card shadow-sm mb-3"><div class="card-body">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5>{{ app.applicant.full_name }}</h5>
+            <p class="mb-1">Email: {{ app.applicant.email }}</p>
+            <p class="mb-1">Status: <span class="badge bg-info">{{ app.status }}</span></p>
+            <p class="mb-1">AI Resume Match Score: <strong>{{ app.ai_score }}%</strong></p>
+            <p class="mb-2">Cover Letter: {{ app.cover_letter }}</p>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-sm btn-success" href="{{ url_for('employer.update_application_status', application_id=app.id, new_status='Shortlisted') }}">Shortlist</a>
+            <a class="btn btn-sm btn-danger" href="{{ url_for('employer.update_application_status', application_id=app.id, new_status='Rejected') }}">Reject</a>
+        </div>
+    </div>
+    <hr>
+    <form method="post" action="{{ url_for('employer.schedule_interview', application_id=app.id) }}" class="row g-2">
+        <div class="col-md-3"><input type="datetime-local" class="form-control" name="scheduled_at" required></div>
+        <div class="col-md-2"><input class="form-control" name="location" placeholder="Location"></div>
+        <div class="col-md-3"><input class="form-control" name="meeting_link" placeholder="Meeting link"></div>
+        <div class="col-md-3"><input class="form-control" name="notes" placeholder="Notes"></div>
+        <div class="col-md-1"><button class="btn btn-primary btn-sm w-100">Set</button></div>
+    </form>
+</div></div>
+{% else %}
+<p>No applicants yet.</p>
+{% endfor %}
+{% endblock %}

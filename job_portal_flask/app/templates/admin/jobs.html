@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Posted Jobs</h2>
+<table class="table table-bordered bg-white">
+<tr><th>Title</th><th>Employer</th><th>Location</th><th>Status</th></tr>
+{% for job in jobs %}<tr><td>{{ job.title }}</td><td>{{ job.employer.company_name or job.employer.full_name }}</td><td>{{ job.location }}</td><td>{{ 'Active' if job.is_active else 'Inactive' }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

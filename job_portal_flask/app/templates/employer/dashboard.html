@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Employer Dashboard</h2>
+    <a href="{{ url_for('employer.create_job') }}" class="btn btn-primary">Post Job</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Posted Jobs</h5><h2>{{ jobs|length }}</h2></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Total Applicants</h5><h2>{{ total_applications }}</h2></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Communication</h5><a href="{{ url_for('employer.messages') }}">Open Messages</a></div></div></div>
+</div>
+<div class="card shadow-sm"><div class="card-body">
+<h4>Your Job Posts</h4>
+<table class="table">
+<tr><th>Title</th><th>Applicants</th><th>Action</th></tr>
+{% for job in jobs %}
+<tr><td>{{ job.title }}</td><td>{{ job.applications|length }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('employer.applications', job_id=job.id) }}">View Applicants</a></td></tr>
+{% endfor %}
+</table>
+</div></div>
+{% endblock %}

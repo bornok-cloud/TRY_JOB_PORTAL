@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Jobseeker Dashboard</h2>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('jobseeker.profile') }}" class="btn btn-outline-primary">Profile</a>
+        <a href="{{ url_for('jobseeker.resume') }}" class="btn btn-primary">Resume Builder</a>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4"><div class="card-body">
+            <h4>Recommended Jobs</h4>
+            {% for job, score in recommendations %}
+            <div class="border rounded p-3 mb-2">
+                <strong>{{ job.title }}</strong> - {{ job.location }}
+                <div>Match Score: <strong>{{ score }}%</strong></div>
+                <a class="btn btn-sm btn-primary mt-2" href="{{ url_for('jobseeker.apply', job_id=job.id) }}">Apply</a>
+            </div>
+            {% else %}<p>Add your resume to see recommendations.</p>{% endfor %}
+        </div></div>
+        <div class="card shadow-sm"><div class="card-body">
+            <h4>Application Status Tracking</h4>
+            <table class="table">
+                <tr><th>Job</th><th>Status</th><th>Score</th></tr>
+                {% for app in applications %}<tr><td>{{ app.job.title }}</td><td>{{ app.status }}</td><td>{{ app.ai_score }}%</td></tr>{% endfor %}
+            </table>
+        </div></div>
+    </div>
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-4"><div class="card-body">
+            <h4>Interview Schedule</h4>
+            {% for interview in interviews %}
+            <div class="border rounded p-2 mb-2">
+                <strong>{{ interview.application.job.title }}</strong><br>
+                <small>{{ interview.scheduled_at.strftime('%Y-%m-%d %I:%M %p') }}</small><br>
+                <small>Status: {{ interview.status }}</small>
+            </div>
+            {% else %}<p>No interviews scheduled.</p>{% endfor %}
+        </div></div>
+        <div class="card shadow-sm"><div class="card-body">
+            <h4>Quick Links</h4>
+            <a href="{{ url_for('jobseeker.saved_jobs_view') }}" class="btn btn-outline-secondary btn-sm">Saved Jobs</a>
+            <a href="{{ url_for('jobseeker.messages') }}" class="btn btn-outline-secondary btn-sm">Messages</a>
+        </div></div>
+    </div>
+</div>
+{% endblock %}
